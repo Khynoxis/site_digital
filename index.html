@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital LevelUp Studio | Servicios</title>
+    <meta
+      name="description"
+      content="Servicios por categorías: desarrollo web, apps, automatización, eventos interactivos y soporte técnico. Precios, detalles y demos."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div
+          class="brand"
+          onclick="location.hash = '#/'"
+          role="button"
+          tabindex="0"
+          aria-label="Ir al inicio"
+        >
+          <img
+            class="brand__img"
+            src="assets/icologo.png"
+            alt="Digital LevelUp Studio"
+            width="280"
+            height="62"
+            decoding="async"
+          />
+          <div class="brand__text">
+            <h1>Digital LevelUp Studio</h1>
+            <p>Servicios por categoría • precios • demos • cotización rápida</p>
+          </div>
+        </div>
+
+        <div class="header__actions">
+          <a class="btn btn--ghost" href="#/" id="btnHome">Inicio</a>
+          <a
+            class="btn btn--primary"
+            id="btnWhatsappTop"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero__bg"></div>
+
+        <div class="hero__content">
+          <div class="hero__left">
+            <div class="hero__badge">
+              <span class="dot"></span>
+              Desarrollo • Automatización • Eventos • Soporte
+            </div>
+
+            <h2 class="hero__title">
+              Servicios digitales <span class="accent">modernos</span> para
+              vender, automatizar y activar tu marca.
+            </h2>
+
+            <p class="hero__subtitle">
+              Elige una categoría, revisa servicios y mira demos/proyectos
+              reales. Cotiza por WhatsApp en 1 clic.
+            </p>
+
+            <div class="hero__chips">
+              <span class="chip">Web & Catálogos</span>
+              <span class="chip">Apps & Automatización</span>
+              <span class="chip">Eventos Interactivos</span>
+              <span class="chip">Soporte Técnico</span>
+            </div>
+
+            <div class="hero__actions">
+              <a
+                class="btn btn--primary"
+                id="btnHeroWhatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >Cotizar ahora</a
+              >
+              <a class="btn btn--ghost" href="#/categoria/web"
+                >Ver categorías</a
+              >
+            </div>
+          </div>
+
+          <div class="hero__right">
+            <div class="statCard">
+              <div class="statCard__top">
+                <span class="pill pill--hot">🔥 Recomendado</span>
+                <span class="muted">Catálogo Web</span>
+              </div>
+              <div class="statCard__price">Desde S/ 550</div>
+              <div class="statCard__desc muted">
+                Categorías + búsqueda + fichas + WhatsApp
+              </div>
+              <div class="statCard__line"></div>
+
+              <div class="statGrid">
+                <div class="statItem">
+                  <div class="statValue">5–8</div>
+                  <div class="statLabel">días</div>
+                </div>
+                <div class="statItem">
+                  <div class="statValue">100%</div>
+                  <div class="statLabel">responsive</div>
+                </div>
+                <div class="statItem">
+                  <div class="statValue">+</div>
+                  <div class="statLabel">escalable</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BREADCRUMBS + TOOLBAR -->
+      <section class="toolbar">
+        <div class="breadcrumbs" id="breadcrumbs"></div>
+        <div class="toolbar__right" id="toolbarRight"></div>
+      </section>
+
+      <!-- VIEW -->
+      <section id="view"></section>
+    </main>
+
+    <!-- MODAL PROYECTO -->
+    <div
+      class="modal"
+      id="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="Detalle del proyecto"
+    >
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__panel" role="document">
+        <button class="modal__close" id="modalClose" aria-label="Cerrar">
+          ✕
+        </button>
+
+        <div class="modal__content">
+          <div class="pill" id="modalPill"></div>
+          <h3 id="modalTitle"></h3>
+          <p class="muted" id="modalSubtitle"></p>
+
+          <div class="modal__meta">
+            <div class="metaBox">
+              <span class="metaLabel">Cliente</span>
+              <span class="metaValue" id="modalClient"></span>
+            </div>
+            <div class="metaBox">
+              <span class="metaLabel">Año</span>
+              <span class="metaValue" id="modalYear"></span>
+            </div>
+            <div class="metaBox">
+              <span class="metaLabel">Tipo</span>
+              <span class="metaValue" id="modalType"></span>
+            </div>
+          </div>
+
+          <h4>Notas</h4>
+          <p id="modalNotes"></p>
+
+          <div class="modal__actions">
+            <a
+              class="btn btn--ghost"
+              id="modalOpen"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Abrir demo</a
+            >
+            <a
+              class="btn btn--primary"
+              id="modalWhatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Cotizar este</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="muted">
+          © <span id="year"></span> Digital LevelUp Studio • Lima, Perú
+        </p>
+        <p class="muted">Categorías claras + demos reales = más conversiones.</p>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a class="fab" id="fabWhatsapp" href="#" target="_blank" rel="noopener">
+      <span class="fab__icon">
+        <img src="assets/icowsp.png" alt="" aria-hidden="true" width="24" height="24" decoding="async" />
+      </span>
+      <span class="fab__text">
+        <small>Respuesta rápida</small>
+        <strong>WhatsApp</strong>
+      </span>
+    </a>
+
+    <script src="app.js"></script>
+  </body>
+</html>
